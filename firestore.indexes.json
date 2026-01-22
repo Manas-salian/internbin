@@ -4,77 +4,142 @@
       "collectionGroup": "scam_cases",
       "queryScope": "COLLECTION",
       "fields": [
-        { "fieldPath": "companyNameLower", "order": "ASCENDING" }
+        {
+          "fieldPath": "companyNameLower",
+          "order": "ASCENDING"
+        }
       ]
     },
     {
       "collectionGroup": "scam_cases",
       "queryScope": "COLLECTION",
       "fields": [
-        { "fieldPath": "confidenceScore", "order": "DESCENDING" }
+        {
+          "fieldPath": "confidenceScore",
+          "order": "DESCENDING"
+        }
       ]
     },
     {
       "collectionGroup": "scam_cases",
       "queryScope": "COLLECTION",
       "fields": [
-        { "fieldPath": "lastSeenAt", "order": "DESCENDING" }
+        {
+          "fieldPath": "lastSeenAt",
+          "order": "DESCENDING"
+        }
       ]
     },
     {
       "collectionGroup": "scam_cases",
       "queryScope": "COLLECTION",
       "fields": [
-        { "fieldPath": "lastSeenAt", "order": "DESCENDING" },
-        { "fieldPath": "reportCount", "order": "DESCENDING" }
+        {
+          "fieldPath": "lastSeenAt",
+          "order": "DESCENDING"
+        },
+        {
+          "fieldPath": "reportCount",
+          "order": "DESCENDING"
+        }
       ]
     },
     {
       "collectionGroup": "scam_cases",
       "queryScope": "COLLECTION",
       "fields": [
-        { "fieldPath": "domains", "arrayConfig": "CONTAINS" },
-        { "fieldPath": "confidenceScore", "order": "DESCENDING" }
+        {
+          "fieldPath": "domains",
+          "arrayConfig": "CONTAINS"
+        },
+        {
+          "fieldPath": "confidenceScore",
+          "order": "DESCENDING"
+        }
       ]
     },
     {
       "collectionGroup": "scam_cases",
       "queryScope": "COLLECTION",
       "fields": [
-        { "fieldPath": "jobTitles", "arrayConfig": "CONTAINS" },
-        { "fieldPath": "confidenceScore", "order": "DESCENDING" }
+        {
+          "fieldPath": "jobTitles",
+          "arrayConfig": "CONTAINS"
+        },
+        {
+          "fieldPath": "confidenceScore",
+          "order": "DESCENDING"
+        }
       ]
     },
     {
       "collectionGroup": "scam_cases",
       "queryScope": "COLLECTION",
       "fields": [
-        { "fieldPath": "keywords", "arrayConfig": "CONTAINS" },
-        { "fieldPath": "confidenceScore", "order": "DESCENDING" }
+        {
+          "fieldPath": "keywords",
+          "arrayConfig": "CONTAINS"
+        },
+        {
+          "fieldPath": "confidenceScore",
+          "order": "DESCENDING"
+        }
       ]
     },
     {
       "collectionGroup": "reports",
       "queryScope": "COLLECTION",
       "fields": [
-        { "fieldPath": "caseId", "order": "ASCENDING" },
-        { "fieldPath": "createdAt", "order": "DESCENDING" }
+        {
+          "fieldPath": "caseId",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "createdAt",
+          "order": "DESCENDING"
+        }
       ]
     },
     {
       "collectionGroup": "reports",
       "queryScope": "COLLECTION",
       "fields": [
-        { "fieldPath": "userId", "order": "ASCENDING" },
-        { "fieldPath": "emailHash", "order": "ASCENDING" }
+        {
+          "fieldPath": "userId",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "emailHash",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "reports",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "userId",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "createdAt",
+          "order": "DESCENDING"
+        }
       ]
     },
     {
       "collectionGroup": "validations",
       "queryScope": "COLLECTION",
       "fields": [
-        { "fieldPath": "caseId", "order": "ASCENDING" },
-        { "fieldPath": "userId", "order": "ASCENDING" }
+        {
+          "fieldPath": "caseId",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "userId",
+          "order": "ASCENDING"
+        }
       ]
     }
   ],

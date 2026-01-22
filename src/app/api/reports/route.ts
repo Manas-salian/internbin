@@ -212,3 +212,43 @@ export async function POST(request: NextRequest) {
     return serverErrorResponse("Failed to submit report");
   }
 }
+
+/**
+ * GET /api/reports
+ * Fetch all reports for the authenticated user
+ * Requires authentication
+ */
+export async function GET(request: NextRequest) {
+  try {
+    const uid = await verifyAuth(request);
+    if (!uid) {
+      return unauthorizedResponse();
+    }
+
+    const reportsSnapshot = await adminDb
+      .collection("reports")
+      .where("userId", "==", uid)
+      .orderBy("createdAt", "desc")
+      .get();
+
+    const reports = reportsSnapshot.docs.map((doc) => {
+      const data = doc.data();
+      return {
+        reportId: data.reportId,
+        caseId: data.caseId,
+        companyName: data.companyName,
+        senderEmail: data.senderEmail,
+        senderDomain: data.senderDomain,
+        jobTitle: data.jobTitle,
+        emailText: data.emailText,
+        paymentRequested: data.paymentRequested,
+        createdAt: data.createdAt,
+      };
+    });
+
+    return NextResponse.json({ reports });
+  } catch (error) {
+    console.error("Error fetching user reports:", error);
+    return serverErrorResponse("Failed to fetch reports");
+  }
+}
