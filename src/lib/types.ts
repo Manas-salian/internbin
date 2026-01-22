@@ -26,6 +26,7 @@ export interface ScamCase {
   createdAt: string;
   lastSeenAt: string;
   updatedAt: string;
+  searchCount: number; // For trending stats
 }
 
 export interface ScamSignals {
@@ -121,7 +122,7 @@ export interface CreateValidationRequest {
 }
 
 // Sort options for cases
-export type CaseSortOption = "confirmed" | "recent" | "trending";
+export type CaseSortOption = "recent" | "trending";
 
 // Search types
 export type SearchType = "company" | "email" | "domain" | "job" | "email_body";

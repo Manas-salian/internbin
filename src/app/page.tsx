@@ -36,10 +36,10 @@ export default function HomePage() {
             />
             <div className="text-center md:text-left">
               <h1 className="text-3xl md:text-4xl font-semibold tracking-tight mb-4">
-                Verify internship offers
+                Internbin
               </h1>
               <p className="text-lg text-muted-foreground max-w-xl">
-                Check if an internship has been reported as suspicious, or share your experience to help others.
+                Check if your internship mail belongs in the trash or not. Or share your experience to help others.
               </p>
             </div>
           </div>

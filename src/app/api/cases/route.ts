@@ -20,27 +20,18 @@ export async function GET(request: NextRequest) {
     let query;
 
     switch (sort) {
+      case "trending":
+        // Sort by search stats (most searched/viewed)
+        query = casesRef
+          .orderBy("searchCount", "desc")
+          .limit(limit);
+        break;
+
       case "recent":
+      default:
         // Sort by last seen date (most recent first)
         query = casesRef
           .orderBy("lastSeenAt", "desc")
-          .limit(limit);
-        break;
-
-      case "trending":
-        // Sort by report count in last 7 days (approximated by recent activity + high reports)
-        // For MVP, we'll use a combination of recent activity and report count
-        query = casesRef
-          .orderBy("lastSeenAt", "desc")
-          .orderBy("reportCount", "desc")
-          .limit(limit);
-        break;
-
-      case "confirmed":
-      default:
-        // Sort by confidence score (highest first)
-        query = casesRef
-          .orderBy("confidenceScore", "desc")
           .limit(limit);
         break;
     }

@@ -9,6 +9,7 @@ import {
   calculateConfidenceScore,
   generateCaseId,
   generateReportId,
+  isFreeEmailDomain,
 } from "@/lib/scam-detection";
 import type { ScamCase, Report, User, CreateReportRequest } from "@/lib/types";
 import { FieldValue } from "firebase-admin/firestore";
@@ -79,8 +80,9 @@ export async function POST(request: NextRequest) {
     let existingCase: ScamCase | null = null;
     let caseId: string;
 
-    // Search by domain first (more reliable)
-    if (senderDomain) {
+    // Search by domain first (more reliable), but skip for free email providers
+    // to avoid grouping unrelated cases that use generic domains (e.g., gmail.com)
+    if (senderDomain && !isFreeEmailDomain(senderDomain)) {
       const domainSearch = await adminDb
         .collection("scam_cases")
         .where("domains", "array-contains", senderDomain)
@@ -168,6 +170,7 @@ export async function POST(request: NextRequest) {
         createdAt: now,
         lastSeenAt: now,
         updatedAt: now,
+        searchCount: 0,
       };
 
       await adminDb.collection("scam_cases").doc(caseId).set(newCase);

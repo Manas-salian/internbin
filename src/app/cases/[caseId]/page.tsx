@@ -10,6 +10,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "sonner";
 import type { CaseDetail, ValidationType } from "@/lib/types";
 import Link from "next/link";
+import { cn } from "@/lib/utils";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 export default function CaseDetailPage({ params }: { params: Promise<{ caseId: string }> }) {
   const { caseId } = use(params);
@@ -19,6 +21,7 @@ export default function CaseDetailPage({ params }: { params: Promise<{ caseId: s
   const [error, setError] = useState<string | null>(null);
   const [validating, setValidating] = useState(false);
   const [hasValidated, setHasValidated] = useState(false);
+  const [selectedReportIdx, setSelectedReportIdx] = useState(0);
 
   useEffect(() => {
     const fetchCase = async () => {
@@ -297,9 +300,18 @@ export default function CaseDetailPage({ params }: { params: Promise<{ caseId: s
               <h3 className="text-sm font-medium mb-3">Recent reports</h3>
               <div className="space-y-2">
                 {caseData.recentReports.map((report, idx) => (
-                  <div key={idx} className="flex items-center justify-between py-2 px-3 bg-muted/50 rounded text-sm">
+                  <div
+                    key={idx}
+                    onClick={() => setSelectedReportIdx(idx)}
+                    className={cn(
+                      "flex items-center justify-between py-2 px-3 rounded text-sm cursor-pointer transition-colors",
+                      selectedReportIdx === idx
+                        ? "bg-primary/10 border border-primary/20"
+                        : "bg-muted/50 hover:bg-muted border border-transparent"
+                    )}
+                  >
                     <div className="flex items-center gap-3">
-                      <span className="capitalize">{report.jobTitle}</span>
+                      <span className="capitalize font-medium">{report.jobTitle}</span>
                       {report.senderDomain && (
                         <span className="text-muted-foreground">@{report.senderDomain}</span>
                       )}
@@ -338,16 +350,50 @@ export default function CaseDetailPage({ params }: { params: Promise<{ caseId: s
               </CardDescription>
             </CardHeader>
             <CardContent>
-              {caseData.primaryEmailBody ? (
-                <div className="bg-muted/30 rounded-lg p-4 max-h-[600px] overflow-y-auto">
-                  <pre className="text-sm whitespace-pre-wrap font-sans text-foreground/90 leading-relaxed">
-                    {caseData.primaryEmailBody}
-                  </pre>
-                </div>
+              {caseData.recentReports && caseData.recentReports[selectedReportIdx] ? (
+                <>
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="text-sm text-muted-foreground">
+                      Report {selectedReportIdx + 1} of {caseData.recentReports.length}
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <Button
+                        variant="outline"
+                        size="icon"
+                        className="h-8 w-8"
+                        onClick={() => setSelectedReportIdx(Math.max(0, selectedReportIdx - 1))}
+                        disabled={selectedReportIdx === 0}
+                      >
+                        <ChevronLeft className="h-4 w-4" />
+                      </Button>
+                      <Button
+                        variant="outline"
+                        size="icon"
+                        className="h-8 w-8"
+                        onClick={() => setSelectedReportIdx(Math.min(caseData.recentReports.length - 1, selectedReportIdx + 1))}
+                        disabled={selectedReportIdx === caseData.recentReports.length - 1}
+                      >
+                        <ChevronRight className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  </div>
+
+                  {caseData.recentReports[selectedReportIdx].emailText ? (
+                    <div className="bg-muted/30 rounded-lg p-4 max-h-[600px] overflow-y-auto">
+                      <pre className="text-sm whitespace-pre-wrap font-sans text-foreground/90 leading-relaxed">
+                        {caseData.recentReports[selectedReportIdx].emailText}
+                      </pre>
+                    </div>
+                  ) : (
+                    <div className="text-center py-12 text-muted-foreground bg-muted/30 rounded-lg">
+                      <p className="text-sm">No email content available for this report</p>
+                      <p className="text-xs mt-1">The reporter did not include the email body</p>
+                    </div>
+                  )}
+                </>
               ) : (
                 <div className="text-center py-8 text-muted-foreground">
-                  <p className="text-sm">No email content available</p>
-                  <p className="text-xs mt-1">The original reporter did not include the email body</p>
+                  <p className="text-sm">No reports available</p>
                 </div>
               )}
             </CardContent>

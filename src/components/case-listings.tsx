@@ -10,7 +10,7 @@ export function CaseListings() {
   const [cases, setCases] = useState<CaseListItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [activeTab, setActiveTab] = useState<CaseSortOption>("confirmed");
+  const [activeTab, setActiveTab] = useState<CaseSortOption>("recent");
 
   const fetchCases = async (sort: CaseSortOption) => {
     setLoading(true);
@@ -46,15 +46,14 @@ export function CaseListings() {
   return (
     <div className="w-full">
       <Tabs value={activeTab} onValueChange={handleTabChange} className="w-full">
-        <TabsList className="grid w-full grid-cols-3 mb-6">
-          <TabsTrigger value="confirmed">Confirmed</TabsTrigger>
+        <TabsList className="grid w-full grid-cols-2 mb-6">
           <TabsTrigger value="recent">Recent</TabsTrigger>
           <TabsTrigger value="trending">Trending</TabsTrigger>
         </TabsList>
 
         <TabsContent value={activeTab} className="mt-0">
           {loading ? (
-            <div className="space-y-3">
+            <div className="space-y-5">
               {[1, 2, 3].map((i) => (
                 <Skeleton key={i} className="h-28 w-full" />
               ))}
@@ -77,7 +76,7 @@ export function CaseListings() {
               </p>
             </div>
           ) : (
-            <div className="space-y-3">
+            <div className="space-y-4">
               {cases.map((caseItem) => (
                 <ScamCaseCard key={caseItem.caseId} caseData={caseItem} />
               ))}

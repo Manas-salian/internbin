@@ -38,9 +38,9 @@ export function ScamCaseCard({ caseData, matchedOn }: ScamCaseCardProps) {
   };
 
   return (
-    <Link href={`/cases/${caseData.caseId}`}>
-      <Card className="hover:bg-muted/50 transition-colors">
-        <CardContent className="py-4">
+    <Link href={`/cases/${caseData.caseId}`} className="block">
+      <Card className="hover:bg-muted/50 transition-colors py-0 gap-0">
+        <CardContent className="py-4 px-5">
           <div className="flex items-start justify-between gap-4">
             <div className="flex-1 min-w-0">
               <h3 className="font-medium truncate">
@@ -51,7 +51,7 @@ export function ScamCaseCard({ caseData, matchedOn }: ScamCaseCardProps) {
                   {caseData.domains[0]}
                 </p>
               )}
-              
+
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-3 text-sm text-muted-foreground">
                 <span>{caseData.reportCount} reports</span>
                 <span>Last seen {formatDate(caseData.lastSeenAt)}</span>

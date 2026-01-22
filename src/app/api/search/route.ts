@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { adminDb } from "@/lib/firebase-admin";
+import { FieldValue } from "firebase-admin/firestore";
 import type { ScamCase, SearchResult } from "@/lib/types";
 
 /**
@@ -158,6 +159,30 @@ export async function GET(request: NextRequest) {
         return b.confidenceScore - a.confidenceScore;
       })
       .slice(0, limit);
+
+    // Update search stats for trending logic
+    // Only count high-quality matches (company name or domain) to avoid noise
+    if (query.length >= 3) {
+      const batch = adminDb.batch();
+      let updateCount = 0;
+
+      for (const result of sortedResults) {
+        // Only increment if matched on company name or domain
+        if (result.matchedOn.some(m => m === "company_name" || m === "email_domain")) {
+          const caseRef = adminDb.collection("scam_cases").doc(result.caseId);
+          batch.update(caseRef, {
+            searchCount: FieldValue.increment(1)
+          });
+          updateCount++;
+        }
+      }
+
+      if (updateCount > 0) {
+        // commit batch without waiting for it to finish to speed up response? 
+        // No, Vercel might kill the process. We must await.
+        await batch.commit().catch(err => console.error("Failed to update search stats:", err));
+      }
+    }
 
     return NextResponse.json({ results: sortedResults });
   } catch (error) {
