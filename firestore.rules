@@ -1,0 +1,51 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper function to check if user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // Helper function to check if user owns the document
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    // Users collection
+    match /users/{userId} {
+      // Users can read their own profile
+      allow read: if isOwner(userId);
+      
+      // Users cannot directly write to their profile (handled by API)
+      allow write: if false;
+    }
+    
+    // Scam cases collection - publicly readable
+    match /scam_cases/{caseId} {
+      // Anyone can read cases
+      allow read: if true;
+      
+      // Only server can write (via Admin SDK)
+      allow write: if false;
+    }
+    
+    // Reports collection - private
+    match /reports/{reportId} {
+      // Only the report owner can read their own report
+      allow read: if isAuthenticated() && resource.data.userId == request.auth.uid;
+      
+      // Only server can write (via Admin SDK)
+      allow write: if false;
+    }
+    
+    // Validations collection - private
+    match /validations/{validationId} {
+      // Only the validation owner can read their own validation
+      allow read: if isAuthenticated() && resource.data.userId == request.auth.uid;
+      
+      // Only server can write (via Admin SDK)
+      allow write: if false;
+    }
+  }
+}
