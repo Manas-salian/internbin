@@ -47,13 +47,18 @@ export async function GET(
         jobTitle: report.jobTitle,
         paymentRequested: report.paymentRequested,
         senderDomain: report.senderDomain,
+        emailText: report.emailText,
       };
     });
+
+    // Get the most recent email body for the primary display
+    const primaryEmailBody = recentReports.find((r) => r.emailText)?.emailText;
 
     const response: { case: CaseDetail } = {
       case: {
         ...caseData,
         recentReports,
+        primaryEmailBody,
       },
     };
 

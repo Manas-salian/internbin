@@ -87,6 +87,7 @@ export interface CaseListItem {
 
 export interface CaseDetail extends ScamCase {
   recentReports: PublicReport[];
+  primaryEmailBody?: string; // The most recent report's email body for display
 }
 
 export interface PublicReport {
@@ -94,6 +95,7 @@ export interface PublicReport {
   jobTitle: string;
   paymentRequested: boolean;
   senderDomain: string;
+  emailText?: string; // Redacted email body
 }
 
 export interface UserProfile {
